@@ -76,6 +76,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--sky);outline-offset:2
       <a href="#fap">Filtre à particules</a>
       <a href="#pros">Professionnels</a>
       <a href="#garage">Le garage</a>
+      <a href="#avis">Avis</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="btn" href="tel:+33169094360">Prendre rendez-vous</a>
@@ -236,6 +237,42 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--sky);outline-offset:2
 </section>
 
 <style>
+.avis{background:var(--grey)}
+.avhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.avhead .score{margin-top:12px}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;margin-top:32px;scrollbar-width:thin}
+.rv{flex:0 0 calc((100% - 40px)/3);min-width:0;scroll-snap-align:start;background:#fff;padding:26px 24px;display:flex;flex-direction:column;gap:14px}
+.rv .stars{font-size:18px}
+.rv blockquote{margin:0;color:#1d2529;font-size:16px;line-height:1.55;flex:1}
+.rv footer{background:none;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:10px;padding:0}
+.rv footer b{color:var(--blue)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-size:22px;cursor:pointer;display:grid;place-items:center}
+.arrows button:hover{background:var(--blue);color:#fff}
+.arrows button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.avnote{margin-top:6px;font-size:13px;color:var(--muted)}
+.avnote a{color:var(--sky);font-weight:500}
+@media(max-width:980px){.rv{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:620px){.rv{flex-basis:86%}}
+</style>
+<section class="band avis" id="avis" aria-label="Avis clients">
+  <div class="wrap">
+    <div class="avhead">
+      <div>
+        <h2>Ce que nos clients en disent</h2>
+        <div class="score"><b>4,8/5</b><span class="stars" aria-hidden="true">★★★★★</span><span>sur Google, plus de 500 avis</span></div>
+      </div>
+      <div class="arrows">
+        <button type="button" id="rvPrev" aria-label="Avis précédent">←</button>
+        <button type="button" id="rvNext" aria-label="Avis suivant">→</button>
+      </div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Avis clients, faire défiler"></div>
+    <p class="avnote">Sélection d'avis publiés sur Google Maps, reproduits tels quels (les plus longs sont raccourcis). Les avis Google ne sont pas vérifiés. <a href="https://www.google.com/maps?cid=15511473473844749428" target="_blank" rel="noopener">Lire tous les avis sur Google →</a></p>
+  </div>
+</section>
+
+<style>
 .contact{background:var(--blue);color:#fff}
 .contact h2{color:#fff}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,56px);margin-top:36px}
@@ -356,6 +393,31 @@ if (t[1] && ((hr >= t[1][0] && hr < t[1][1]) || (hr >= t[2][0] && hr < t[2][1]))
   s.textContent = 'Le garage est ouvert en ce moment, jusqu\'à ' + f(hr < t[1][1] ? t[1][1] : t[2][1]) + ' !';
 }
 document.getElementById('yr').textContent = now.getFullYear();
+
+/* Avis Google sélectionnés (texte d'origine, raccourci si long) */
+const reviews = [
+  ['Beatriz G.','décembre 2026','Très bien accueilli a notre arriver. Les explications sont claires, pas de réparations inutiles et un tarif cohérent avec le devis annoncé. Je reviendrais et le recommande sans hésiter.'],
+  ['Thomas L.','novembre 2026','Excellent garage de confiance, de vrais spécialistes injection (beaucoup de garages de la région sous-traitent ce genre de travaux chez eux), c\'est suffisamment rare de nos jours pour être souligné. Et très bon relationnel avec le personnel de l\'accueil comme de l\'atelier.'],
+  ['Rean L.','2025','Je recommande vivement ce garage, parfaitement satisfait pour la remise en état de la pompe à injection ainsi que son calage pour mon Audi 2.5 tdi 5 cylindres. Accueil très sympathique et explications techniques du patron de l\u2019intervention. Chose extrêmement rare, on vous montre les pièces changées.\u2026'],
+  ['Ismael T.','novembre 2026','Top garage accessible et professionnel. J\u2019ai cessé d\u2019aller chez mon concessionnaire pour des prestations de bonne qualité avec un bon rapport qualité prix. Paiement en plusieurs fois disponibles sans frais. Je recommande sans hésiter'],
+  ['Bertrand V.','octobre 2026','Très bon accueil, conseils avisés et surtout un service impeccable. Voilà résumé mon ressenti suite à ma dernière visite chez ce professionnel reconnu de longue date. Je recommande vivement. La compétence a tendance à se perdre mais pas chez Pelletier. Merci.'],
+  ['Guy P.','juin 2026','Je recommande ce garage de spécialistes. M.et Mme. Pelletier sont très accueillants, sympathiques et très compétant. Ils prennent tout leur temps pour expliquer exactement leurs interventions.\u2026'],
+  ['Kevin A.','décembre 2026','Très bonne expérience pour mon véhicule qui avait des gros problèmes. Et aujourd\u2019hui le véhicule fonctionne très bien. Merci au garage Garage Pelletier! Je recommande !'],
+  ['Vincent B.','juillet 2026','J\u2019ai laissé ma voiture qui était en panne à ce garage, ils ont pu prendre ma voiture rapidement et ont réglé le problème très vite ! Le personnel est sympathique et de confiance. Je recommande les yeux fermés ! Merci']
+];
+const track = document.getElementById('track');
+track.innerHTML = reviews.map(([n,d,t]) =>
+  `<figure class="rv"><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« ${t} »</blockquote><footer><b>${n}</b><span>${d}</span></footer></figure>`).join('');
+const step = dir => {
+  const card = track.querySelector('.rv');
+  track.scrollBy({left: dir * (card.offsetWidth + 20), behavior: 'smooth'});
+};
+document.getElementById('rvPrev').addEventListener('click', () => step(-1));
+document.getElementById('rvNext').addEventListener('click', () => step(1));
+track.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+});
 
 /* La carte Google ne se charge qu'à la demande du visiteur (RGPD) */
 document.getElementById('showmap').addEventListener('click', () => {
