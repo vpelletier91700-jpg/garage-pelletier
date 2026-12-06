@@ -273,6 +273,22 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--sky);outline-offset:2
 </section>
 
 <style>
+.insta{border-top:1px solid var(--grey2)}
+.insta .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:40px;padding-bottom:40px}
+.insta h2{font-size:clamp(28px,3.4vw,38px)}
+.insta p{color:var(--muted);margin-top:8px;max-width:60ch}
+</style>
+<section class="insta" aria-label="Instagram">
+  <div class="wrap">
+    <div>
+      <h2>Suivez la vie de l'atelier sur Instagram</h2>
+      <p>Avant/après, conseils d'entretien, coulisses du garage : retrouvez-nous chaque semaine.</p>
+    </div>
+    <a class="btn" href="https://www.instagram.com/garage_pelletier91/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> @garage_pelletier91</a>
+  </div>
+</section>
+
+<style>
 .contact{background:var(--blue);color:#fff}
 .contact h2{color:#fff}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,56px);margin-top:36px}
@@ -336,6 +352,7 @@ footer details p{margin-top:10px;max-width:85ch}
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> SARL Pelletier – Bosch Car Service · Champlan (91)</span>
+    <a href="https://www.instagram.com/garage_pelletier91/" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700">Instagram @garage_pelletier91</a>
     <details>
       <summary>Mentions légales</summary>
       <p>Éditeur : SARL Pelletier, 15 rue des Maraîchers, 91160 Champlan · Tél. 01 69 09 43 60 · SARL au capital de 7 622 € · RCS Évry 349 811 687 · SIRET : 349 811 687 00020 · Directeur de la publication : Vincent Pelletier, gérant.</p>
