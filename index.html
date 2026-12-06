@@ -248,7 +248,9 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--sky);outline-offset:2
 .hours td:last-child{text-align:right;white-space:nowrap}
 .hours tr.today td{color:#fff;font-weight:700}
 .hours tr.today td:first-child::after{content:" · aujourd'hui";font-weight:400;color:#8cc0ec}
-.contact .btn{margin-top:26px}
+.go{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.btn-ghost{background:transparent;border:2px solid #fff;color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
 .map{min-height:380px;background:#0d4268}
 .map{display:grid}
 .map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
@@ -267,7 +269,14 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--sky);outline-offset:2
         <div class="cline"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><p>SARL Pelletier – Bosch Car Service<br>15 rue des Maraîchers, 91160 Champlan<br>Parking sur place</p></div>
         <h3>Horaires d'ouverture</h3>
         <table class="hours" id="hours"></table>
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=SARL+Pelletier+Bosch+Car+Service+Champlan" target="_blank" rel="noopener">Calculer mon itinéraire</a>
+        <h3>Venir au garage</h3>
+        <div class="go">
+          <a class="btn" href="https://waze.com/ul?ll=48.7043764%2C2.2838301&amp;navigate=yes&amp;zoom=17" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3 3 10.5l7.2 2.3L12.5 20z"/></svg>
+            Y aller avec Waze
+          </a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=SARL+Pelletier+Bosch+Car+Service+Champlan" target="_blank" rel="noopener">Google Maps</a>
+        </div>
       </div>
       <div class="map" id="map">
         <div class="mapask">
